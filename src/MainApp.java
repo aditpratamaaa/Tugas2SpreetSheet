@@ -31,6 +31,27 @@ public class MainApp {
         Pemesanan pemesanan = new Pemesanan(nama, kamar, jumlahMalam);
         pemesanan.tampilkanStruk();
 
+        double totalBayar = pemesanan.hitungTotal();
+        System.out.println("\nTotal biaya yang harus dibayar: Rp" + totalBayar);
+
+        double bayar;
+        do {
+            System.out.print("Masukkan jumlah uang yang dibayarkan: Rp");
+            bayar = input.nextDouble();
+
+            if (bayar < totalBayar) {
+                System.out.println("Uang tidak cukup. Silakan masukkan jumlah yang mencukupi.");
+            }
+        } while (bayar < totalBayar);
+
+        double kembalian = bayar - totalBayar;
+
+        System.out.println("Jumlah dibayar : Rp" + bayar);
+        System.out.println("Kembalian      : Rp" + kembalian);
+        System.out.println("\nTerima kasih telah memesan di Hotel Kami!");
+
+        pemesanan.tampilkanStruk();
+
         input.close();
     }
 }

@@ -19,6 +19,8 @@ public class Pemesanan {
         this.jumlahMalam = jumlahMalam;
     }
 
+
+
     //Extrack Method hitungTotal awalnya di kelas main
     //dipindahkan ke class pemesanan
 
